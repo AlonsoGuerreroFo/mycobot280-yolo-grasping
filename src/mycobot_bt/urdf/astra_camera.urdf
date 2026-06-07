@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot name="astra_camera">
+  <!--
+    Orbbec Astra Pro mesh anclado a camera_link.
+    STL en mm → scale 0.001. Dimensiones: 165 × 50 × 79 mm.
+
+    origin xyz centra el mesh en el frame:
+      x = -0.0824  (165/2 mm)
+      y = -0.0250  (50/2  mm)
+      z = -0.0395  (79/2  mm)
+
+    Si el mesh aparece girado, ajusta rpy:
+      Lente apuntando +X, anchura en Y, altura en Z → rpy="0 0 0"
+      Lente apuntando +Z (mesh con depth en Z)     → rpy="0 -1.5708 0"
+      Lente apuntando +Y                            → rpy="0 0 1.5708"
+  -->
+  <link name="camera_link">
+    <visual>
+      <origin xyz="-0.0824 -0.0250 -0.0395" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://mycobot_bt/meshes/orbbec_astra.stl"
+              scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="astra_body">
+        <color rgba="0.15 0.15 0.15 0.85"/>
+      </material>
+    </visual>
+  </link>
+</robot>

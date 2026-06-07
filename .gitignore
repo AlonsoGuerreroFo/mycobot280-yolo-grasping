@@ -1,0 +1,27 @@
+# ROS2 build artifacts
+build/
+install/
+log/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+
+# Models (too large for git — download separately)
+*.pt
+*.pkl
+
+# Training data (generated at runtime)
+grasp_training_data.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Setup assistant (MoveIt generated)
+.setup_assistant

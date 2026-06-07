@@ -1,0 +1,29 @@
+stereo_yolo_node:
+  ros__parameters:
+    # ── Cámara estéreo ───────────────────────────────────────────────────────
+    # Cambia estos topics según el driver de tu cámara:
+    #   ZED:        /zed/zed_node/left/image_rect_color  /zed/zed_node/right/image_rect_gray
+    #   RealSense:  /camera/infra1/image_rect_raw         /camera/infra2/image_rect_raw
+    #   Genérico:   /stereo/left/image_rect_color         /stereo/right/image_rect
+    left_topic:       "/stereo/left/image_rect_color"
+    right_topic:      "/stereo/right/image_rect"
+    left_info_topic:  "/stereo/left/camera_info"
+    right_info_topic: "/stereo/right/camera_info"
+
+    # ── Modelo YOLO ──────────────────────────────────────────────────────────
+    # Modelos disponibles en robotec_ws:
+    #   /home/alonso/robotec_ws/yolo11n-seg.pt   (segmentación — mejor profundidad)
+    #   /home/alonso/robotec_ws/yolo11n-pose.pt  (pose estimation)
+    model_path: "/home/alonso/robotec_ws/yolo11n-seg.pt"
+    confidence: 0.45
+
+    # ── Sincronización temporal ──────────────────────────────────────────────
+    sync_slop: 0.05   # segundos de tolerancia entre frames izq/der
+
+    # ── Parámetros StereoSGBM ────────────────────────────────────────────────
+    sgbm_num_disparities: 128   # múltiplo de 16; mayor = más rango pero más lento
+    sgbm_block_size: 5          # impar, 3-11
+
+    # ── Rango de profundidad válido ──────────────────────────────────────────
+    min_depth: 0.3    # metros
+    max_depth: 20.0   # metros
